@@ -1,0 +1,199 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+.login-wrapper {
+  height: 100vh;
+  background: linear-gradient(135deg, #6a5af9, #a084ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-container {
+  width: 90%;
+  max-width: 1100px;
+  height: 600px;
+  display: flex;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+}
+
+/* LEFT PANEL */
+.login-left {
+  flex: 1;
+  background: linear-gradient(135deg, #6a5af9, #ff7a18);
+  color: white;
+  padding: 70px;
+  position: relative;
+}
+
+.shopdoor-logo {
+  width: 180px;
+  margin-bottom: 25px;
+}
+
+.login-left h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.tagline {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+
+/* Shapes */
+.shapes span {
+  position: absolute;
+  background: rgba(255,255,255,0.25);
+  border-radius: 50px;
+}
+
+.shapes span:nth-child(1) {
+  width: 200px;
+  height: 10px;
+  bottom: 80px;
+  left: 50px;
+}
+
+.shapes span:nth-child(2) {
+  width: 150px;
+  height: 10px;
+  bottom: 50px;
+  left: 120px;
+}
+
+.shapes span:nth-child(3) {
+  width: 100px;
+  height: 10px;
+  bottom: 20px;
+  left: 80px;
+}
+
+/* RIGHT PANEL */
+.login-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+}
+
+.glass-card {
+  width: 320px;
+  padding: 40px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.25);
+  text-align: center;
+}
+
+.glass-card h3 {
+  color: white;
+  margin-bottom: 30px;
+  letter-spacing: 2px;
+}
+
+/* Input fields */
+.field {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.9);
+  border-radius: 30px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+}
+
+.field span {
+  margin-right: 10px;
+  font-size: 18px;
+}
+
+.field input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: 14px;
+}
+
+/* Options */
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: white;
+  margin-bottom: 25px;
+}
+
+/* Button */
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #ff7a18, #ffb347);
+  border: none;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+.stay-logged-out {
+  margin-top: 18px;
+  font-size: 13px;
+  text-decoration: underline;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s ease;
+  text-align: center;
+}
+
+.stay-logged-out:hover {
+  color: #00d4ff;
+}
+/* Floating animation */
+.floating {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Glass glow */
+.glow {
+  box-shadow:
+    0 0 30px rgba(255,255,255,0.2),
+    0 0 60px rgba(255,150,100,0.15),
+    0 8px 40px rgba(0,0,0,0.3);
+}
+
+/* Input glow on focus */
+.field input:focus {
+  box-shadow: 0 0 10px rgba(255, 122, 24, 0.6);
+}
+
+/* Button pulse */
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255,122,24,0.6); }
+  70% { box-shadow: 0 0 0 15px rgba(255,122,24,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,122,24,0); }
+}
+
+/* Hover lift */
+.glass-card:hover {
+  transform: scale(1.03);
+  transition: 0.4s ease;
+}
