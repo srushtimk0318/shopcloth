@@ -1,72 +1,77 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "./login.css";
-import logo from "./ShopDoor.png";        
+import logo from "./ShopDoor.png";
 
-
-const Login = () => {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+export default function Login() {
+  const [showPassword, setShowPassword] = useState(false);
+  const [stayLoggedOut, setStayLoggedOut] = useState(false);
 
   return (
-    <div className="login-wrapper">
-      <div className="login-container floating">
+    <div className="bg">
+      <div className="sparkle"></div>
+      <div className="glow-wave"></div>
 
-        {/* LEFT PANEL */}
-        <div className="login-left">
-          <img src={logo} alt="ShopDoor" className="shopdoor-logo" />
+      <div className="screen">
 
-          <h1>Welcome to ShopDoor</h1>
-          <p className="tagline">
-            Your one-stop digital store<br />
+        {/* LEFT SIDE */}
+        <div className="left">
+          <img src={logo} className="logo" alt="ShopDoor" />
+          <h1>Welcome to <span>ShopDoor</span></h1>
+          <p>
+            Your one-stop digital store <br />
             for selling, managing and growing your business.
           </p>
-
-          <div className="shapes">
-            <span></span><span></span><span></span>
+          <div className="lines">
+            <span></span>
+            <span></span>
+            <span></span>
           </div>
         </div>
 
-        {/* RIGHT PANEL */}
-        <div className="login-right">
-          <div className="glass-card glow">
+        {/* RIGHT SIDE */}
+        <div className="right">
+          <div className="login-glass">
+            <h2>USER LOGIN</h2>
 
-            <h3>USER LOGIN</h3>
-
-            <div className="field">
+            <div className="input">
               <span>👤</span>
-              <input
-                type="email"
-                placeholder="Username"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
+              <input type="text" placeholder="Username" />
             </div>
 
-            <div className="field">
+            <div className="input">
               <span>🔒</span>
               <input
-                type="password"
+                type={showPassword ? "text" : "password"}
                 placeholder="Password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
               />
+              <span
+                className="eye"
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                👁
+              </span>
             </div>
 
-            <div className="login-options">
-              <label><input type="checkbox" /> Remember me</label>
-              <span>Forgot password?</span>
+            <div className="row">
+              <label>
+                <input type="checkbox" /> Remember me
+              </label>
+              <span className="forgot">Forgot password?</span>
             </div>
 
-            <button className="login-btn pulse">LOGIN</button>
+            <button className="btn">LOGIN</button>
 
-            <p className="stay-logged-out">Stay Logged Out</p>
-
+            {/* Stay Logged Out */}
+            <p
+              className={`stay ${stayLoggedOut ? "active" : ""}`}
+              onClick={() => setStayLoggedOut(!stayLoggedOut)}
+            >
+              Stay Logged Out
+            </p>
           </div>
         </div>
 
       </div>
     </div>
   );
-};
-
-export default Login;
+}
