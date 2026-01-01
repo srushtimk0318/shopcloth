@@ -1,0 +1,22 @@
+{
+  "users": [
+    {
+      "id": "f051",
+      "name": "Test",
+      "email": "test@gmail.com",
+      "password": "123456"
+    },
+    {
+      "id": "ee8a",
+      "name": "Srushti M K",
+      "email": "admin@gmail.com",
+      "password": "Sru@12345"
+    },
+    {
+      "id": "2614",
+      "name": "Sakshi",
+      "email": "meeruprachi51089@gmail.com",
+      "password": "Sakshi@123"
+    }
+  ]
+}
