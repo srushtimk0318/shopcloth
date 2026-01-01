@@ -25,48 +25,63 @@ const Signup = () => {
 
   // Handle form submit
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
+  e.preventDefault();
+  setIsSubmitting(true);
+  setError("");
 
-    // ✅ Validation
-    if (formData.password !== formData.confirmPassword) {
-      setError("Passwords do not match");
+  // 1️⃣ Password validation
+  if (formData.password !== formData.confirmPassword) {
+    setError("Passwords do not match");
+    setIsSubmitting(false);
+    return;
+  }
+
+  try {
+    // 2️⃣ Check if user already exists (by email)
+    const existingUser = await axios.get(
+      `/users?email=${formData.email}`
+    );
+
+    if (existingUser.data.length > 0) {
+      // 🚫 User exists
+      setError("User already exists");
       setIsSubmitting(false);
       return;
     }
 
-    try {
-      const payload = {
-        name: formData.name,
-        email: formData.email,
-        password: formData.password,
-      };
+    // 3️⃣ Create payload
+    const payload = {
+      name: formData.name,
+      email: formData.email,
+      password: formData.password,
+    };
 
-      // ✅ POST request via axiosInstance
-      await axios.post("/users", payload);
+    // 4️⃣ Store new user in db.json
+    await axios.post("/users", payload);
 
-      setSuccess(true);
-      setError("");
-      setFormData({
-        name: "",
-        email: "",
-        password: "",
-        confirmPassword: "",
-      });
+    // 5️⃣ Success handling
+    setSuccess(true);
+    setFormData({
+      name: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+    });
 
-      // Redirect after 1 second
-      setTimeout(() => navigate("/login"), 1000);
-    } catch (err) {
-      // Log detailed error info
-      console.log("AXIOS ERROR:", err);
-      console.log("RESPONSE:", err.response);
-      console.log("MESSAGE:", err.message);
+    // 6️⃣ Redirect after 1 second
+    setTimeout(() => navigate("/login"), 1000);
 
-      setError(err.response?.data?.message || "Signup failed. Try again.");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+  } catch (err) {
+    console.log("AXIOS ERROR:", err);
+    console.log("RESPONSE:", err.response);
+    console.log("MESSAGE:", err.message);
+
+    setError("Signup failed. Try again.");
+  } finally {
+    setIsSubmitting(false);
+  }
+};
+
 
   return (
     <div className="signup-container">

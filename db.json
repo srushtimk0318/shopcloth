@@ -17,6 +17,12 @@
       "name": "Sakshi",
       "email": "meeruprachi51089@gmail.com",
       "password": "Sakshi@123"
+    },
+    {
+      "id": "4cd4",
+      "name": "Arya",
+      "email": "arya@gmail.com",
+      "password": "Arya@12345"
     }
   ]
 }
